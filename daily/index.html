@@ -157,7 +157,7 @@ let activeLesson = 0, activeSection = 0, speed = 1, loopMode = 'none';
 let queue = [], qi = -1, curKey = null, A = null;
 const $ = id => document.getElementById(id);
 
-function getAudio() { if (!A) { A = new Audio(); A.preload = 'none'; A.onended = onEnded; } return A; }
+function getAudio() { if (!A) { A = new Audio(); A.preload = 'none'; A.onended = onEnded; A.onplay = refresh; A.onpause = refresh; } return A; }
 
 function lesson() { return LESSONS[activeLesson]; }
 function section() { return lesson().sections[activeSection]; }
@@ -167,11 +167,30 @@ function flat() {
   section().groups.forEach((g, gi) => g.lines.forEach((l, li) => out.push({ ...l, key: `l${gi}_${li}` })));
   return out;
 }
-function markActive(key) {
-  document.querySelectorAll('.line-row').forEach(r => r.classList.toggle('active-line', r.dataset.line === key));
+let queueScope = 'all';
+function groupOf(key) { const m = /^l(\d+)_/.exec(key || ''); return m ? parseInt(m[1], 10) : -1; }
+
+function refresh() {
+  const playing = !!(A && !A.paused && curKey);
+  document.querySelectorAll('.line-row').forEach(r => {
+    const on = playing && r.dataset.line === curKey;
+    r.classList.toggle('active-line', on);
+    const btn = r.querySelector('.play-line-btn');
+    if (btn) { btn.textContent = on ? '❚❚' : '▶'; btn.classList.toggle('playing', on); }
+  });
+  const g = playing ? groupOf(curKey) : -1;
+  document.querySelectorAll('.play-turn-btn').forEach(btn => {
+    const on = playing && parseInt(btn.dataset.gi, 10) === g;
+    btn.textContent = on ? '❚❚ Pause' : '▶ Play Turn';
+    btn.classList.toggle('playing', on);
+  });
+  const pa = $('play-all');
+  if (pa) pa.textContent = (playing && queueScope === 'all') ? '❚❚ Pause' : '▶ Play All';
+  const gp = $('global-pause');
+  if (gp) gp.hidden = !playing;
 }
 function onEnded() {
-  if (loopMode === 'line' && curKey) { const i = queue.findIndex(q => q.key === curKey); if (i >= 0) { play(i); return; } }
+  if (queueScope === 'line') { if (loopMode === 'line') { play(0); return; } stopAll(); return; }
   if (qi + 1 < queue.length) { play(qi + 1); return; }
   if (loopMode === 'all' && queue.length) { play(0); return; }
   stopAll();
@@ -179,42 +198,60 @@ function onEnded() {
 function play(i) {
   if (i < 0 || i >= queue.length) return stopAll();
   const item = queue[i];
-  if (!item.audio) { qi = i; curKey = item.key; markActive(item.key); return play(i + 1); }
+  if (!item.audio) { qi = i; curKey = item.key; refresh(); return play(i + 1); }
   qi = i; curKey = item.key;
   const a = getAudio();
   a.src = item.audio; a.playbackRate = speed;
   const p = a.play(); if (p && p.catch) p.catch(() => {});
-  markActive(item.key);
+  refresh();
   const row = document.querySelector(`.line-row[data-line="${item.key}"]`);
   if (row && row.scrollIntoView) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  $('global-pause').hidden = false;
 }
+/* a line's ▶ plays THAT line and stops; it turns into ❚❚ while it sounds */
 function playLine(key) {
-  queue = flat(); curKey = key;
-  const i = queue.findIndex(q => q.key === key);
-  if (i >= 0) play(i);
+  if (curKey === key && A && A.src) {
+    if (A.paused) { A.play(); refresh(); } else { A.pause(); refresh(); }
+    return;
+  }
+  const item = flat().find(l => l.key === key);
+  if (!item || !item.audio) return;
+  queueScope = 'line'; queue = [item]; play(0);
 }
+/* ▶ Play Turn plays that block only, then stops */
 function playGroup(gi) {
-  queue = section().groups[gi].lines.map((l, li) => ({ ...l, key: `l${gi}_${li}` }));
+  const keys = section().groups[gi].lines.map((l, li) => `l${gi}_${li}`);
+  if (curKey && keys.indexOf(curKey) >= 0 && A) {
+    if (A.paused) { A.play(); refresh(); } else { A.pause(); refresh(); }
+    return;
+  }
+  const all = flat();
+  queueScope = 'group';
+  queue = keys.map(k => all.find(x => x.key === k)).filter(Boolean);
   if (!queue.some(q => q.audio)) return;
   play(0);
 }
-function playAll() { queue = flat(); loopMode = loopMode === 'all' ? 'none' : loopMode; play(0); }
+function playAll() {
+  if (queueScope === 'all' && A && A.src) {
+    if (A.paused) { A.play(); refresh(); } else { A.pause(); refresh(); }
+    return;
+  }
+  queueScope = 'all'; queue = flat(); play(0);
+}
 function toggleLoopAll() {
   loopMode = loopMode === 'all' ? 'none' : 'all';
   $('loop-all').classList.toggle('active', loopMode === 'all');
-  if (loopMode === 'all' && !queue.length) playAll();
+  $('loop-line').classList.toggle('active', loopMode === 'line');
 }
 function toggleLoopLine() {
   loopMode = loopMode === 'line' ? 'none' : 'line';
   $('loop-line').classList.toggle('active', loopMode === 'line');
+  $('loop-all').classList.toggle('active', loopMode === 'all');
 }
 function stopAll() {
   if (A) A.pause();
-  qi = -1; curKey = null; markActive(null);
-  const gp = $('global-pause'); if (gp) gp.hidden = true;
+  qi = -1; curKey = null; refresh();
 }
-function togglePause() { const a = getAudio(); if (a.paused) { a.play(); } else { a.pause(); } }
+function togglePause() { const a = getAudio(); if (a.paused) { a.play(); } else { a.pause(); } setTimeout(refresh, 40); }
 function setSpeed(v) {
   speed = v; if (A) A.playbackRate = v;
   const lbl = $('speed-label'); if (lbl) lbl.textContent = v + '×';
@@ -308,7 +345,7 @@ function render() {
       ? `<div class="speaker-name"><span class="speaker-dot" style="background:${g.color}"></span><span style="color:${g.color}">${g.name}</span></div>`
       : '<div></div>';
     h += `<div class="speaker-block"><div class="speaker-header">${nameHtml}`;
-    h += `<button class="play-turn-btn" style="color:${g.color};border-color:${g.color}" onclick="playGroup(${gi})">▶ Play Turn</button></div>`;
+    h += `<button class="play-turn-btn" data-gi="${gi}" style="color:${g.color};border-color:${g.color}" onclick="playGroup(${gi})">▶ Play Turn</button></div>`;
     g.lines.forEach((ln, li) => {
       const key = `l${gi}_${li}`;
       h += `<div class="line-row" data-line="${key}"><div class="line-text">${ln.text}</div><div class="line-actions">`;
@@ -324,6 +361,7 @@ function render() {
   setTheme(localStorage.getItem('krl_theme') || 'system');
   setSpeed(parseFloat(localStorage.getItem('krl_speed') || '1'));
   queue = flat();
+  refresh();
 }
 function setLesson(i) { activeLesson = i; activeSection = 0; stopAll(); loopMode = 'none'; render(); location.hash = lesson().num; }
 function setSection(i) { activeSection = i; stopAll(); loopMode = 'none'; render(); }
