@@ -1,33 +1,339 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1016"><title>매일 읽기</title><style>
-:root{--bg:#0b1016;--fg:#eef3f8;--dim:#8fa3b8;--line:#1e2a36;--accent:#5eead4;--btn:#16222e;}
-*{box-sizing:border-box;-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);padding:16px 14px 40px;
-font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.brand{font-size:14px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
-a{color:var(--accent);text-decoration:none;font-size:17px}
-h1{font-size:27px;line-height:1.3;margin:2px 0 14px}
-.ctrl-row{display:flex;gap:10px;margin:0 0 18px}
-button{font:inherit;border-radius:13px;border:1px solid var(--line);background:var(--btn);color:var(--fg)}
-#all{flex:1;font-size:18px;padding:13px 10px}
-#spd{flex:0 0 78px;font-size:17px;padding:13px 8px}
-.lines{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.line-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
-padding:11px 12px 11px 14px;border-top:1px solid var(--line)}
-.line-row:first-child{border-top:none}
-.line-row.on{background:rgba(94,234,212,.10);box-shadow:inset 3px 0 0 var(--accent)}
-.txt{font-size:23px;line-height:1.75;word-break:keep-all}
-.pline{flex:0 0 46px;height:46px;font-size:16px;line-height:1;color:var(--accent);border-color:#24384a}
-.line-row.on .pline{background:var(--accent);color:#08120f;border-color:var(--accent)}
-.foot{margin-top:26px;font-size:16px;color:var(--dim)}
-.card{display:block;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;color:var(--fg)}
-.num{font-size:14px;color:var(--dim);letter-spacing:.08em}
-.ttl{font-size:24px;margin:4px 0 6px;font-weight:700}
-.pre{font-size:17px;color:var(--dim);line-height:1.6}
-</style></head><body>
-<div class="top"><span class="brand">매일 읽기 · Daily</span></div><h1>오늘의 한국어</h1>
-<a class="card" href="0001.html"><div class="num">LESSON 1 🔊 </div><div class="ttl">우리 가족</div><div class="pre">아내의 이름은 이경이에요. 아내는 두 언니가 있어요.</div></a>
-<div class="foot">교재 학습 · <a href="https://korean.garrigai.com/">Integrated Korean audio ↗</a></div>
+<meta name="theme-color" content="#1e293b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일 읽기">
+<title>매일 읽기 — Korean daily reading</title>
+<script>try{var t=localStorage.getItem('krl_theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t);
+var f=localStorage.getItem('krl_font');if(f)document.documentElement.style.setProperty('--font-scale',f);}catch(e){}</script>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-scale: 1;
+      --bg: #f8fafc; --card: #fff; --snav-bg: #f1f5f9;
+      --fg: #1e293b; --muted: #64748b;
+      --border: #e2e8f0; --sep: #f1f5f9;
+      --sbtn-bg: #fff; --sbtn-border: #cbd5e1; --sbtn-text: #64748b;
+      --sbtn-active-bg: #1e293b; --sbtn-active-border: #1e293b; --sbtn-active-text: #fff;
+      --pall-border: #1e293b; --pall-text: #1e293b; --pall-active-bg: #1e293b; --pall-active-text: #fff;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --snav-bg: #1e293b;
+      --fg: #e2e8f0; --muted: #94a3b8;
+      --border: #334155; --sep: #0f172a;
+      --sbtn-bg: #1e293b; --sbtn-border: #334155; --sbtn-text: #94a3b8;
+      --sbtn-active-bg: #3b82f6; --sbtn-active-border: #3b82f6; --sbtn-active-text: #fff;
+      --pall-border: #475569; --pall-text: #e2e8f0; --pall-active-bg: #475569; --pall-active-text: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --bg: #0f172a; --card: #1e293b; --snav-bg: #1e293b;
+        --fg: #e2e8f0; --muted: #94a3b8;
+        --border: #334155; --sep: #0f172a;
+        --sbtn-bg: #1e293b; --sbtn-border: #334155; --sbtn-text: #94a3b8;
+        --sbtn-active-bg: #3b82f6; --sbtn-active-border: #3b82f6; --sbtn-active-text: #fff;
+        --pall-border: #475569; --pall-text: #e2e8f0; --pall-active-bg: #475569; --pall-active-text: #fff;
+      }
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--fg); font-size: calc(16px * var(--font-scale)); }
+    .nav-wrapper { display: flex; align-items: center; background: #1e293b; position: sticky; top: 0; z-index: 30; padding-top: 0px; padding-top: constant(safe-area-inset-top, 0px); padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+    .lesson-nav { display: flex; gap: 4px; padding: 10px 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .lesson-nav::-webkit-scrollbar { display: none; }
+    .lesson-prefix { color: #e2e8f0; font-size: 14px; font-weight: 700; padding-left: 12px; white-space: nowrap; }
+    .nav-controls { padding: 0 10px; flex-shrink: 0; position: relative; display: flex; align-items: center; gap: 6px; }
+    .search-btn { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; padding: 5px 10px; border: 1px solid #475569; border-radius: 8px; background: #334155; color: #e2e8f0; font-size: 24px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #global-stop, #global-pause { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; padding: 5px 12px; border: 1px solid #dc2626; border-radius: 8px; background: #dc2626; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    #global-stop[hidden], #global-pause[hidden] { display: none; }
+    #search-bar { position: fixed; top: 56px; top: calc(56px + constant(safe-area-inset-top, 0px)); top: calc(56px + env(safe-area-inset-top, 0px)); left: 0; right: 0; z-index: 29; background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 16px; padding-left: calc(16px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); box-shadow: 0 8px 22px rgba(0,0,0,0.12); }
+    #search-bar[hidden] { display: none; }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    #search-input { flex: 1; min-width: 0; padding: 10px 12px; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 16px; background: var(--card); color: var(--fg); }
+    .search-close-btn { padding: 8px 12px; min-height: 40px; border: 1px solid var(--pall-border); border-radius: 8px; background: transparent; color: var(--pall-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    #search-results { margin-top: 8px; max-height: 40vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .search-result-item { text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-size: 0.9375em; cursor: pointer; line-height: 1.4; }
+    .search-result-meta { display: block; font-size: 0.75em; color: var(--muted); margin-bottom: 2px; }
+    .search-empty { color: var(--muted); font-size: 0.875em; padding: 6px 2px; }
+    .lesson-btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; background: #334155; color: #94a3b8; white-space: nowrap; }
+    .lesson-btn.active { background: #3b82f6; color: #fff; }
+    .lesson-header { padding: 18px 16px 6px; padding-left: calc(16px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); }
+    .lesson-title { font-size: 1.25em; font-weight: 700; }
+    .resume-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 16px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; font-size: 0.875em; }
+    .resume-bar button { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--pall-border); background: transparent; color: var(--pall-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .section-nav { display: flex; align-items: center; gap: 10px; padding: 10px 16px; padding-left: calc(16px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); background: var(--snav-bg); border-bottom: 1px solid var(--border); }
+    .section-tabs { display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; }
+    .section-tabs::-webkit-scrollbar { display: none; }
+    .section-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .speed-dropdown { position: relative; flex-shrink: 0; }
+    .speed-dropdown summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 12px; min-height: 36px; border: 1px solid var(--pall-border); border-radius: 20px; background: transparent; color: var(--pall-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .speed-dropdown summary::-webkit-details-marker { display: none; }
+    .speed-dropdown[open] summary { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    .speed-dropdown-arrow { font-size: 10px; line-height: 1; opacity: 0.7; }
+    .speed-dropdown[open] .speed-dropdown-arrow { display: inline-block; transform: rotate(180deg); }
+    .speed-dropdown-panel { position: absolute; left: 0; top: 100%; margin-top: 6px; z-index: 25; min-width: 100%; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
+    .speed-dropdown-panel button { display: block; width: 100%; text-align: left; padding: 8px 12px; border: none; border-radius: 8px; background: transparent; color: var(--fg); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .speed-dropdown-panel button.active { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    @media (max-width: 600px) {
+      .section-nav { flex-wrap: wrap; row-gap: 8px; }
+      .section-tabs { flex: 1 0 100%; }
+      .section-actions { flex: 1 0 100%; flex-wrap: wrap; }
+      .section-actions .bar-btn { flex: 1; padding: 8px 6px; text-align: center; }
+    }
+    .bar-btn { padding: 6px 12px; border: 1px solid var(--pall-border); border-radius: 20px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; background: transparent; color: var(--pall-text); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    #play-all-btn, #loop-all-btn { min-width: 7.25em; }
+    .bar-btn:active { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    .bar-btn.stopping { border-color: #dc2626; background: #dc2626; color: #fff; }
+    .bar-btn.stopping:active { background: #b91c1c; border-color: #b91c1c; }
+    .bar-btn.on { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    @media (hover: hover) { .bar-btn:hover { background: var(--pall-active-bg); color: var(--pall-active-text); } .bar-btn.stopping:hover { background: #b91c1c; border-color: #b91c1c; color: #fff; } }
+    .section-btn { padding: 6px 14px; border: 1px solid var(--sbtn-border); border-radius: 20px; cursor: pointer; font-size: 13px; background: var(--sbtn-bg); color: var(--sbtn-text); white-space: nowrap; }
+    .section-btn.active { background: var(--sbtn-active-bg); color: var(--sbtn-active-text); border-color: var(--sbtn-active-border); }
+    .section-content { padding: 14px 16px 32px; padding-left: calc(16px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+    .section-header { margin-bottom: 16px; }
+    .section-label { font-size: 0.7em; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.08em; }
+    .section-title { font-size: 1.125em; font-weight: 700; margin-top: 3px; }
+    .speaker-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+    .speaker-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .speaker-name { font-weight: 700; font-size: 0.9375em; display: flex; align-items: center; gap: 8px; }
+    .speaker-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .play-turn-btn { padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 0.8125em; font-weight: 600; background: transparent; min-height: 38px; min-width: 120px; text-align: center; }
+    .play-turn-btn.stopping { background: #dc2626; border-color: #dc2626 !important; color: #fff !important; }
+    .play-turn-btn.stopping:active { background: #b91c1c; border-color: #b91c1c !important; }
+    .line-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; }
+    .line-row + .line-row { border-top: 1px solid var(--sep); }
+    .line-row.active-line { background: rgba(59,130,246,0.12); box-shadow: inset 3px 0 0 #3b82f6; }
+    .line-text { font-size: 1.0625em; flex: 1; line-height: 1.4; }
+    .play-line-btn { padding: 7px 14px; border: none; border-radius: 20px; cursor: pointer; font-size: 0.8125em; font-weight: 600; min-height: 38px; min-width: 52px; text-align: center; color: #fff; }
+    .line-actions { display: flex; flex-direction: row; align-items: center; gap: 6px; margin-left: 10px; flex-shrink: 0; }
+    .tr-line-btn { padding: 7px 11px; border: 1px solid var(--pall-border); border-radius: 20px; cursor: pointer; font: inherit; font-size: 0.75em; font-weight: 700; background: transparent; color: var(--pall-text); min-height: 38px; min-width: 44px; -webkit-tap-highlight-color: transparent; }
+    .tr-line-btn:active { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    .word-tok { display: inline; margin: 0; padding: 0 1px; border: none; border-radius: 3px; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; text-decoration-color: var(--muted); -webkit-tap-highlight-color: transparent; }
+    .word-tok[aria-expanded="true"] { background: rgba(59,130,246,0.18); }
+    #def-bubble { position: fixed; z-index: 80; max-width: min(320px, calc(100vw - 24px)); padding: 12px 14px 10px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.22); display: none; }
+    #def-bubble.visible { display: block; }
+    #def-bubble .def-word { font-weight: 700; font-size: 1.05em; }
+    #def-bubble .def-lemma { font-size: 0.75em; color: var(--muted); margin-top: 2px; }
+    #def-bubble .def-gloss { margin-top: 6px; line-height: 1.4; font-size: 0.9375em; }
+    #def-bubble .def-miss { margin-top: 6px; color: var(--muted); font-size: 0.875em; }
+    #def-close { position: absolute; top: 6px; right: 8px; border: none; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+    @media (hover: hover) {
+      .lesson-btn:hover:not(.active) { background: #475569; }
+      .tr-line-btn:hover { background: var(--pall-active-bg); color: var(--pall-active-text); }
+    }
+    /* Controls dropdown (font + theme) */
+    .font-dropdown { position: relative; flex-shrink: 0; }
+    .font-dropdown summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 48px; min-height: 44px; padding: 5px 10px; border: 1px solid #475569; border-radius: 8px; background: #334155; color: #e2e8f0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .font-dropdown summary::-webkit-details-marker { display: none; }
+    .font-summary-aa { font-size: 24px; font-weight: 700; line-height: 1; }
+    .font-summary-arrow { font-size: 10px; color: #94a3b8; line-height: 1; }
+    .font-dropdown[open] summary { background: #475569; }
+    .font-dropdown[open] .font-summary-arrow { display: inline-block; transform: rotate(180deg); }
+    .font-dropdown-panel { position: absolute; right: 0; top: 100%; margin-top: 6px; padding: 10px 11px; background: #1e293b; border: 1px solid #475569; border-radius: 8px; z-index: 20; min-width: 196px; }
+    .ctrl-row { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .ctrl-row + .ctrl-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #334155; }
+    .ctrl-row button { min-width: 44px; min-height: 36px; padding: 5px 8px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; border: 1px solid #475569; border-radius: 8px; background: #334155; color: #e2e8f0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .ctrl-row button:active, .ctrl-row button.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .ctrl-row button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .ctrl-label { font-size: 11px; font-weight: 500; color: #94a3b8; margin-right: 2px; user-select: none; min-width: 36px; text-align: right; }
+    #about-overlay[hidden] { display: none; }
+    #about-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.55); }
+    .about-card { position: relative; max-width: 360px; width: 100%; padding: 24px 20px 20px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); text-align: center; }
+    .about-icon { width: 180px; max-width: 80%; height: auto; border-radius: 20px; object-fit: contain; margin: 0 auto 12px; display: block; }
+    .about-title { font-size: 1.125em; font-weight: 800; margin-bottom: 8px; }
+    .about-text { font-size: 0.9375em; line-height: 1.5; color: var(--muted); }
+    .about-close-x { position: absolute; top: 8px; right: 10px; border: none; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 6px; }
+    .about-close-btn { margin-top: 16px; padding: 10px 18px; min-height: 44px; border-radius: 10px; border: 1px solid var(--pall-border); background: transparent; color: var(--pall-text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  </style></head><body>
+<div id="app"></div>
+<div id="search-bar" hidden>
+  <div class="search-row">
+    <input id="search-input" type="search" placeholder="Search 한국어…" autocomplete="off" aria-label="Search lines">
+    <button type="button" class="search-close-btn" onclick="closeSearch()">Close</button>
+  </div>
+  <div id="search-results" aria-live="polite"></div>
+</div>
+<script>
+let activeLesson = 0, activeSection = 0, speed = 1, loopMode = 'none';
+let queue = [], qi = -1, curKey = null, A = null;
+const $ = id => document.getElementById(id);
+
+function getAudio() { if (!A) { A = new Audio(); A.preload = 'none'; A.onended = onEnded; } return A; }
+
+function lesson() { return LESSONS[activeLesson]; }
+function section() { return lesson().sections[activeSection]; }
+
+function flat() {
+  const out = [];
+  section().groups.forEach((g, gi) => g.lines.forEach((l, li) => out.push({ ...l, key: `l${gi}_${li}` })));
+  return out;
+}
+function markActive(key) {
+  document.querySelectorAll('.line-row').forEach(r => r.classList.toggle('active-line', r.dataset.line === key));
+}
+function onEnded() {
+  if (loopMode === 'line' && curKey) { const i = queue.findIndex(q => q.key === curKey); if (i >= 0) { play(i); return; } }
+  if (qi + 1 < queue.length) { play(qi + 1); return; }
+  if (loopMode === 'all' && queue.length) { play(0); return; }
+  stopAll();
+}
+function play(i) {
+  if (i < 0 || i >= queue.length) return stopAll();
+  const item = queue[i];
+  if (!item.audio) { qi = i; curKey = item.key; markActive(item.key); return play(i + 1); }
+  qi = i; curKey = item.key;
+  const a = getAudio();
+  a.src = item.audio; a.playbackRate = speed;
+  const p = a.play(); if (p && p.catch) p.catch(() => {});
+  markActive(item.key);
+  const row = document.querySelector(`.line-row[data-line="${item.key}"]`);
+  if (row && row.scrollIntoView) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  $('global-pause').hidden = false;
+}
+function playLine(key) {
+  queue = flat(); curKey = key;
+  const i = queue.findIndex(q => q.key === key);
+  if (i >= 0) play(i);
+}
+function playGroup(gi) {
+  queue = section().groups[gi].lines.map((l, li) => ({ ...l, key: `l${gi}_${li}` }));
+  if (!queue.some(q => q.audio)) return;
+  play(0);
+}
+function playAll() { queue = flat(); loopMode = loopMode === 'all' ? 'none' : loopMode; play(0); }
+function toggleLoopAll() {
+  loopMode = loopMode === 'all' ? 'none' : 'all';
+  $('loop-all').classList.toggle('active', loopMode === 'all');
+  if (loopMode === 'all' && !queue.length) playAll();
+}
+function toggleLoopLine() {
+  loopMode = loopMode === 'line' ? 'none' : 'line';
+  $('loop-line').classList.toggle('active', loopMode === 'line');
+}
+function stopAll() {
+  if (A) A.pause();
+  qi = -1; curKey = null; markActive(null);
+  const gp = $('global-pause'); if (gp) gp.hidden = true;
+}
+function togglePause() { const a = getAudio(); if (a.paused) { a.play(); } else { a.pause(); } }
+function setSpeed(v) {
+  speed = v; if (A) A.playbackRate = v;
+  const lbl = $('speed-label'); if (lbl) lbl.textContent = v + '×';
+  document.querySelectorAll('.speed-dropdown-panel button').forEach(b =>
+    b.classList.toggle('active', parseFloat(b.dataset.speed) === v));
+  const d = $('speed-dropdown'); if (d) d.open = false;
+  try { localStorage.setItem('krl_speed', v); } catch (e) {}
+}
+
+/* ---------- theme + font ---------- */
+function applyFont(s) {
+  document.documentElement.style.setProperty('--font-scale', s);
+  const el = $('font-pct'); if (el) el.textContent = Math.round(s * 100) + '%';
+  try { localStorage.setItem('krl_font', s); } catch (e) {}
+}
+function fontStep(d) {
+  const cur = parseFloat(localStorage.getItem('krl_font') || '1');
+  applyFont(Math.min(2.2, Math.max(0.75, Math.round((cur + d) * 100) / 100)));
+}
+function setTheme(t) {
+  if (t === 'system') { document.documentElement.removeAttribute('data-theme'); }
+  else { document.documentElement.setAttribute('data-theme', t); }
+  try { localStorage.setItem('krl_theme', t); } catch (e) {}
+  document.querySelectorAll('[id^="theme-"]').forEach(b =>
+    b.classList.toggle('active', b.id === 'theme-' + t));
+}
+function copyLink() {
+  const url = location.origin + location.pathname + '#' + lesson().num;
+  const done = () => { const b = $('copy-link'); if (b) { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy Link', 1200); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
+}
+
+/* ---------- search ---------- */
+let searchIndex = [];
+function buildSearchIndex() {
+  searchIndex = [];
+  LESSONS.forEach((les, li) => les.sections.forEach((sec, si) => sec.groups.forEach((g, gi) =>
+    g.lines.forEach((ln, lii) => searchIndex.push({
+      lesson: li, section: si, group: gi, key: `l${gi}_${lii}`,
+      text: ln.text, where: les.title + ' · ' + sec.label
+    })))));
+}
+function openSearch() { $('search-bar').hidden = false; $('search-input').focus(); }
+function closeSearch() { $('search-bar').hidden = true; $('search-input').value = ''; $('search-results').innerHTML = ''; }
+function runSearch(q) {
+  const box = $('search-results'); const s = q.trim().toLowerCase();
+  if (s.length < 2) { box.innerHTML = '<div class="search-empty">Type at least 2 characters</div>'; return; }
+  const hits = searchIndex.filter(e => e.text.toLowerCase().includes(s)).slice(0, 40);
+  if (!hits.length) { box.innerHTML = '<div class="search-empty">No matches</div>'; return; }
+  box.innerHTML = hits.map((e, i) =>
+    `<div class="search-result-item" onclick="gotoHit(${i})"><div class="search-result-meta">${e.where}</div><div class="search-result-text">${e.text}</div></div>`
+  ).join('');
+  box.dataset.hits = JSON.stringify(hits.map(h => ({ l: h.lesson, s: h.section, k: h.key })));
+}
+function gotoHit(i) {
+  const hits = JSON.parse($('search-results').dataset.hits || '[]'); const h = hits[i];
+  if (!h) return;
+  activeLesson = h.l; activeSection = h.s; render(); closeSearch();
+  playLine(h.k);
+  try { location.hash = LESSONS[activeLesson].num; } catch (e) {}
+}
+
+/* ---------- render ---------- */
+function render() {
+  const les = lesson(), sec = section();
+  let h = '<div class="nav-wrapper"><span class="lesson-prefix">Lesson</span><nav class="lesson-nav">';
+  LESSONS.forEach((l, i) => h += `<button class="lesson-btn${i === activeLesson ? ' active' : ''}" onclick="setLesson(${i})">${l.num}</button>`);
+  h += '</nav><div class="nav-controls">';
+  h += '<button type="button" id="global-pause" onclick="togglePause()" hidden>❚❚ Pause</button>';
+  h += '<button type="button" class="search-btn" onclick="openSearch()" aria-label="Search">🔍</button>';
+  h += `<details class="font-dropdown" id="font-dropdown"><summary title="Settings" aria-label="Settings"><span class="font-summary-aa">⚙</span><span class="font-summary-arrow">▾</span></summary><div class="font-dropdown-panel">
+  <div class="ctrl-row"><span class="ctrl-label" id="font-pct">100%</span><button type="button" onclick="fontStep(-0.1)">A−</button><button type="button" onclick="applyFont(1)">A</button><button type="button" onclick="fontStep(0.1)">A+</button></div>
+  <div class="ctrl-row"><button type="button" id="theme-light" onclick="setTheme('light')">Light</button><button type="button" id="theme-system" onclick="setTheme('system')">System</button><button type="button" id="theme-dark" onclick="setTheme('dark')">Dark</button></div>
+  <div class="ctrl-row"><button type="button" id="copy-link" style="flex:1" onclick="copyLink()">Copy Link</button></div>
+  </div></details>`;
+  h += '</div></div>';
+  h += `<div class="lesson-header"><div class="lesson-title">${les.title}</div></div>`;
+  h += '<div class="section-nav"><div class="section-tabs">';
+  les.sections.forEach((s, i) => h += `<button class="section-btn${i === activeSection ? ' active' : ''}" onclick="setSection(${i})">${s.label}</button>`);
+  h += '</div><div class="section-actions">';
+  h += `<details class="speed-dropdown" id="speed-dropdown"><summary>Speed <span class="speed-dropdown-arrow">▾</span></summary><div class="speed-dropdown-panel">`;
+  [0.5, 0.75, 1, 1.25].forEach(v => h += `<button type="button" data-speed="${v}" onclick="setSpeed(${v})">${v}×</button>`);
+  h += `</div></details>`;
+  h += `<button class="bar-btn" id="play-all" onclick="playAll()">▶ Play All</button>`;
+  h += `<button class="bar-btn" id="loop-all" onclick="toggleLoopAll()">⟳ Loop All</button>`;
+  h += `<button class="bar-btn" id="loop-line" onclick="toggleLoopLine()">Loop Line</button>`;
+  h += '</div></div>';
+  h += `<div class="section-content"><div class="section-header"><div class="section-label">${sec.upper}</div><div class="section-title">${sec.title}</div></div>`;
+  sec.groups.forEach((g, gi) => {
+    h += `<div class="speaker-block"><div class="speaker-header"><div class="speaker-name"><span class="speaker-dot" style="background:${g.color}"></span><span style="color:${g.color}">${g.name}</span></div>`;
+    h += `<button class="play-turn-btn" style="color:${g.color};border-color:${g.color}" onclick="playGroup(${gi})">▶ Play Turn</button></div>`;
+    g.lines.forEach((ln, li) => {
+      const key = `l${gi}_${li}`;
+      h += `<div class="line-row" data-line="${key}"><div class="line-text">${ln.text}</div><div class="line-actions">`;
+      h += ln.audio ? `<button class="play-line-btn" style="background:${g.color}" onclick="playLine('${key}')">▶</button>`
+                    : `<button class="play-line-btn" style="background:${g.color};opacity:.35" disabled>▶</button>`;
+      h += `</div></div>`;
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  $('app').innerHTML = h;
+  applyFont(parseFloat(localStorage.getItem('krl_font') || '1'));
+  setTheme(localStorage.getItem('krl_theme') || 'system');
+  setSpeed(parseFloat(localStorage.getItem('krl_speed') || '1'));
+  queue = flat();
+}
+function setLesson(i) { activeLesson = i; activeSection = 0; stopAll(); loopMode = 'none'; render(); location.hash = lesson().num; }
+function setSection(i) { activeSection = i; stopAll(); loopMode = 'none'; render(); }
+
+/* ---------- boot ---------- */
+const LESSONS = [{"id": "0001", "num": 1, "title": "우리 가족", "sections": [{"label": "Reading", "upper": "READING", "title": "우리 가족", "groups": [{"name": "읽기", "color": "#3b82f6", "lines": [{"text": "아내의 이름은 이경이에요. 아내는 두 언니가 있어요.", "audio": "audio/0001/01_4237b9a965.mp3"}, {"text": "이순 씨는 아내의 언니예요. 딸이 두 명, 아들이 한 명 있어요.", "audio": "audio/0001/02_db9c5e97f6.mp3"}, {"text": "고예진 씨, 고예린 씨, 고성환 씨예요.", "audio": "audio/0001/03_36a5003a13.mp3"}, {"text": "이은 씨도 아내의 언니예요. 이철 씨는 아내의 오빠예요.", "audio": "audio/0001/04_5294462e3e.mp3"}, {"text": "고혜정 씨는 아내의 대학교 친구예요. 엄문아 씨하고 허성경 씨는 고등학교 친구예요.", "audio": "audio/0001/05_9e238402de.mp3"}, {"text": "이현주 씨도 고등학교 친구예요.", "audio": "audio/0001/06_d96f225c37.mp3"}, {"text": "지난주 토요일에 우리 집에서 저녁을 먹었어요.", "audio": "audio/0001/07_d6bbd33e73.mp3"}, {"text": "친구들도 왔어요. 모두 같이 사진을 찍었어요.", "audio": "audio/0001/08_eae4604bc1.mp3"}, {"text": "다음 달에도 우리 집에서 만날 거예요.", "audio": "audio/0001/09_87cc197879.mp3"}]}]}, {"label": "Tenses", "upper": "TENSES", "title": "시제 · past / present / future", "groups": [{"name": "", "color": "#16a34a", "lines": [{"text": "지난주에 가족을 만났어요.", "audio": "audio/0001/10_43dc2d6752.mp3"}, {"text": "오늘도 가족을 만나요.", "audio": "audio/0001/11_430548cb0e.mp3"}, {"text": "다음 주에도 가족을 만날 거예요.", "audio": "audio/0001/12_e88fdf4046.mp3"}]}, {"name": "", "color": "#d97706", "lines": [{"text": "어제 우리 집에서 저녁을 먹었어요.", "audio": "audio/0001/13_174b990c43.mp3"}, {"text": "오늘도 우리 집에서 저녁을 먹어요.", "audio": "audio/0001/14_93d1c5ee54.mp3"}, {"text": "내일도 우리 집에서 저녁을 먹을 거예요.", "audio": "audio/0001/15_3e5e148280.mp3"}]}, {"name": "", "color": "#9333ea", "lines": [{"text": "지난주에 사진을 찍었어요.", "audio": "audio/0001/16_2fab2db642.mp3"}, {"text": "오늘도 사진을 찍어요.", "audio": "audio/0001/17_7a3c320ccf.mp3"}, {"text": "다음 주에도 사진을 찍을 거예요.", "audio": "audio/0001/18_55f6f44e97.mp3"}]}, {"name": "", "color": "#0891b2", "lines": [{"text": "어제 친구들이 우리 집에 왔어요.", "audio": "audio/0001/19_2ffcdcce9d.mp3"}, {"text": "오늘도 친구들이 우리 집에 와요.", "audio": "audio/0001/20_535eaedaf6.mp3"}, {"text": "내일도 친구들이 우리 집에 올 거예요.", "audio": "audio/0001/21_f0e5a82f82.mp3"}]}]}], "hasAudio": true}];
+(function init() {
+  buildSearchIndex();
+  const fromHash = parseInt((location.hash || '').replace('#', ''), 10);
+  if (fromHash) { const i = LESSONS.findIndex(l => l.num === fromHash); if (i >= 0) activeLesson = i; }
+  $('search-input').addEventListener('input', e => runSearch(e.target.value));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+  render();
+})();
+</script>
 </body></html>
