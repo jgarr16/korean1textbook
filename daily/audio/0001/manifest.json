@@ -1,0 +1,176 @@
+{
+ "lesson": "0001",
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "-10%",
+ "combined": "0001.mp3",
+ "segments": [
+  {
+   "id": 1,
+   "text": "아내의 이름은 이경이에요. 아내는 두 언니가 있어요.",
+   "file": "01_4237b9a965.mp3",
+   "hash": "4237b9a965",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 2,
+   "text": "이순 씨는 아내의 언니예요. 딸이 두 명, 아들이 한 명 있어요.",
+   "file": "02_db9c5e97f6.mp3",
+   "hash": "db9c5e97f6",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 3,
+   "text": "고예진 씨, 고예린 씨, 고성환 씨예요.",
+   "file": "03_36a5003a13.mp3",
+   "hash": "36a5003a13",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 4,
+   "text": "이은 씨도 아내의 언니예요. 이철 씨는 아내의 오빠예요.",
+   "file": "04_5294462e3e.mp3",
+   "hash": "5294462e3e",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 5,
+   "text": "고혜정 씨는 아내의 대학교 친구예요. 엄문아 씨하고 허성경 씨는 고등학교 친구예요.",
+   "file": "05_9e238402de.mp3",
+   "hash": "9e238402de",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 6,
+   "text": "이현주 씨도 고등학교 친구예요.",
+   "file": "06_d96f225c37.mp3",
+   "hash": "d96f225c37",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 7,
+   "text": "지난주 토요일에 우리 집에서 저녁을 먹었어요.",
+   "file": "07_d6bbd33e73.mp3",
+   "hash": "d6bbd33e73",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 8,
+   "text": "친구들도 왔어요. 모두 같이 사진을 찍었어요.",
+   "file": "08_eae4604bc1.mp3",
+   "hash": "eae4604bc1",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 9,
+   "text": "다음 달에도 우리 집에서 만날 거예요.",
+   "file": "09_87cc197879.mp3",
+   "hash": "87cc197879",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 10,
+   "text": "지난주에 가족을 만났어요.",
+   "file": "10_43dc2d6752.mp3",
+   "hash": "43dc2d6752",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 11,
+   "text": "오늘도 가족을 만나요.",
+   "file": "11_430548cb0e.mp3",
+   "hash": "430548cb0e",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 12,
+   "text": "다음 주에도 가족을 만날 거예요.",
+   "file": "12_e88fdf4046.mp3",
+   "hash": "e88fdf4046",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 13,
+   "text": "어제 우리 집에서 저녁을 먹었어요.",
+   "file": "13_174b990c43.mp3",
+   "hash": "174b990c43",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 14,
+   "text": "오늘도 우리 집에서 저녁을 먹어요.",
+   "file": "14_93d1c5ee54.mp3",
+   "hash": "93d1c5ee54",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 15,
+   "text": "내일도 우리 집에서 저녁을 먹을 거예요.",
+   "file": "15_3e5e148280.mp3",
+   "hash": "3e5e148280",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 16,
+   "text": "지난주에 사진을 찍었어요.",
+   "file": "16_2fab2db642.mp3",
+   "hash": "2fab2db642",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 17,
+   "text": "오늘도 사진을 찍어요.",
+   "file": "17_7a3c320ccf.mp3",
+   "hash": "7a3c320ccf",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 18,
+   "text": "다음 주에도 사진을 찍을 거예요.",
+   "file": "18_55f6f44e97.mp3",
+   "hash": "55f6f44e97",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 19,
+   "text": "어제 친구들이 우리 집에 왔어요.",
+   "file": "19_2ffcdcce9d.mp3",
+   "hash": "2ffcdcce9d",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 20,
+   "text": "오늘도 친구들이 우리 집에 와요.",
+   "file": "20_535eaedaf6.mp3",
+   "hash": "535eaedaf6",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  },
+  {
+   "id": 21,
+   "text": "내일도 친구들이 우리 집에 올 거예요.",
+   "file": "21_f0e5a82f82.mp3",
+   "hash": "f0e5a82f82",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-10%"
+  }
+ ]
+}
