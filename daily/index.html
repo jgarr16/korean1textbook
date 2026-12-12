@@ -304,7 +304,10 @@ function render() {
   h += '</div></div>';
   h += `<div class="section-content"><div class="section-header"><div class="section-label">${sec.upper}</div><div class="section-title">${sec.title}</div></div>`;
   sec.groups.forEach((g, gi) => {
-    h += `<div class="speaker-block"><div class="speaker-header"><div class="speaker-name"><span class="speaker-dot" style="background:${g.color}"></span><span style="color:${g.color}">${g.name}</span></div>`;
+    const nameHtml = g.name
+      ? `<div class="speaker-name"><span class="speaker-dot" style="background:${g.color}"></span><span style="color:${g.color}">${g.name}</span></div>`
+      : '<div></div>';
+    h += `<div class="speaker-block"><div class="speaker-header">${nameHtml}`;
     h += `<button class="play-turn-btn" style="color:${g.color};border-color:${g.color}" onclick="playGroup(${gi})">▶ Play Turn</button></div>`;
     g.lines.forEach((ln, li) => {
       const key = `l${gi}_${li}`;
