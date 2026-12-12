@@ -1,30 +1,32 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1016"><title>매일 읽기</title><style>
-:root{--bg:#0b1016;--fg:#eef3f8;--dim:#8fa3b8;--line:#1e2a36;--accent:#5eead4;}
+:root{--bg:#0b1016;--fg:#eef3f8;--dim:#8fa3b8;--line:#1e2a36;--accent:#5eead4;--btn:#16222e;}
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);padding:18px 18px 96px;
-font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.9}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.brand{font-size:15px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
-a{color:var(--accent);text-decoration:none}
-h1{font-size:26px;line-height:1.35;margin:6px 0 22px}
-p.line{font-size:23px;margin:0 0 14px;padding:6px 10px;border-radius:12px;word-break:keep-all;cursor:pointer}
-p.line.on{background:#16222e}
-p.line:active{background:#16222e}
-.brk{height:12px}
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
-background:rgba(11,16,22,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-button{flex:1;font:inherit;font-size:18px;padding:14px 10px;border-radius:14px;border:1px solid var(--line);
-background:#16222e;color:var(--fg)}
-button:active{border-color:var(--accent)}
-button.small{flex:0 0 84px}
-.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:16px;color:var(--dim)}
-
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);padding:16px 14px 40px;
+font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.brand{font-size:14px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+a{color:var(--accent);text-decoration:none;font-size:17px}
+h1{font-size:27px;line-height:1.3;margin:2px 0 14px}
+.ctrl-row{display:flex;gap:10px;margin:0 0 18px}
+button{font:inherit;border-radius:13px;border:1px solid var(--line);background:var(--btn);color:var(--fg)}
+#all{flex:1;font-size:18px;padding:13px 10px}
+#spd{flex:0 0 78px;font-size:17px;padding:13px 8px}
+.lines{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.line-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:11px 12px 11px 14px;border-top:1px solid var(--line)}
+.line-row:first-child{border-top:none}
+.line-row.on{background:rgba(94,234,212,.10);box-shadow:inset 3px 0 0 var(--accent)}
+.txt{font-size:23px;line-height:1.75;word-break:keep-all}
+.pline{flex:0 0 46px;height:46px;font-size:16px;line-height:1;color:var(--accent);border-color:#24384a}
+.line-row.on .pline{background:var(--accent);color:#08120f;border-color:var(--accent)}
+.foot{margin-top:26px;font-size:16px;color:var(--dim)}
 .card{display:block;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;color:var(--fg)}
 .num{font-size:14px;color:var(--dim);letter-spacing:.08em}
 .ttl{font-size:24px;margin:4px 0 6px;font-weight:700}
-.pre{font-size:17px;color:var(--dim);line-height:1.6}</style></head><body>
+.pre{font-size:17px;color:var(--dim);line-height:1.6}
+</style></head><body>
 <div class="top"><span class="brand">매일 읽기 · Daily</span></div><h1>오늘의 한국어</h1>
 <a class="card" href="0001.html"><div class="num">LESSON 1 🔊 </div><div class="ttl">우리 가족</div><div class="pre">아내의 이름은 이경이에요. 아내는 두 언니가 있어요.</div></a>
 <div class="foot">교재 학습 · <a href="https://korean.garrigai.com/">Integrated Korean audio ↗</a></div>
